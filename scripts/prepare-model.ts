@@ -1,12 +1,13 @@
 import { mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { Document, NodeIO } from '@gltf-transform/core'
+import { Document } from '@gltf-transform/core'
 import { BufferAttribute, BufferGeometry, Color, Mesh, type Object3D } from 'three'
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js'
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
 import inputs from './model-inputs.json'
 import { sourceObjects, structures, type SourceFile } from '../src/anatomy'
 import { carve, sinusRecipes } from './sinuses'
+import { compress, modelIO } from './compress-model'
 
 // FBXLoader only touches these globals for texture loading, which these files don't use.
 Object.assign(globalThis, { window: globalThis, self: globalThis })
@@ -248,7 +249,7 @@ for (const { structure, positions: all, indices: allIndices } of prepared) {
   )
   geometry.dispose()
 }
-const runtime = await new NodeIO().writeBinary(doc)
+const runtime = await (await modelIO()).writeBinary(await compress(doc))
 await Bun.write('public/models/nose.glb', runtime)
 const manifest = {
   dataset: 'Z-Anatomy',
