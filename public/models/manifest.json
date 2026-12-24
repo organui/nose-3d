@@ -63,8 +63,8 @@
   },
   "runtime": {
     "file": "nose.glb",
-    "bytes": 3795692,
-    "sha256": "659b794e1d8af8eb3516042b5ea6bc49b665e12131541a41c94861deddc1d30c"
+    "bytes": 710536,
+    "sha256": "0e11dfb10044bd590b9e3106a4bb4527a8d946e62a1ef41bab26e817ccbdab47"
   },
   "structures": [
     {
